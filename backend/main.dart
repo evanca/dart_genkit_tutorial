@@ -19,6 +19,25 @@ void main() async {
     },
   );
 
+  final avatarGenerator = ai.defineFlow(
+    name: 'avatarGenerator',
+    inputSchema: SchemanticType.string(),
+    outputSchema: Media.$schema,
+    fn: (String description, _) async {
+      final response = await ai.generate(
+        model: googleAI.gemini('gemini-2.5-flash-image'),
+        prompt:
+            'Generate a cute 3d clay avatar based on this description: $description.',
+      );
+
+      if (response.media == null) {
+        throw Exception('Error generating image');
+      }
+
+      return response.media!;
+    },
+  );
+
   // Run with: genkit start -- dart run backend/main.dart
   // Stop with: Ctrl+C
   // Clean cache with: rm -rf .dart_tool/hooks_runner && dart pub get

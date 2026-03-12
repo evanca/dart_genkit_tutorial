@@ -39,6 +39,10 @@ dependencies:
   genkit: ^0.11.1
   genkit_google_genai: ^0.2.2
   schemantic: ^0.1.0
+  genkit_shelf: ^0.1.2
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+  shelf_cors_headers: ^0.1.5
 
 dev_dependencies:
   flutter_test:

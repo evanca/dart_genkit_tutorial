@@ -1,6 +1,11 @@
 import 'package:genkit/genkit.dart';
 import 'package:genkit_google_genai/genkit_google_genai.dart';
+import 'package:genkit_shelf/genkit_shelf.dart';
 import 'package:schemantic/schemantic.dart';
+import 'package:shelf/shelf.dart';
+import 'package:shelf/shelf_io.dart' as io;
+import 'package:shelf_cors_headers/shelf_cors_headers.dart';
+import 'package:shelf_router/shelf_router.dart';
 
 void main() async {
   final ai = Genkit(plugins: [googleAI()]);
@@ -37,6 +42,19 @@ void main() async {
       return response.media!;
     },
   );
+
+  // Router() creates a request router that maps URLs to handlers:
+  final router = Router()
+    ..post('/avatarGenerator', shelfHandler(avatarGenerator));
+
+  // A chain of middleware + a final handler:
+  final handler = Pipeline()
+      .addMiddleware(corsHeaders())
+      .addHandler(router.call);
+
+  // Start the HTTP server — binds to localhost:3400 and listens for incoming
+  // requests:
+  await io.serve(handler, 'localhost', 3400);
 
   // Run with: genkit start -- dart run backend/main.dart
   // Stop with: Ctrl+C

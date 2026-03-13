@@ -7,11 +7,13 @@ class InputField extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.hint,
+    this.controller,
   });
 
   final String label;
   final IconData icon;
   final String hint;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,7 @@ class InputField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         TextField(
+          controller: controller,
           decoration: InputDecoration(hintText: hint),
         ),
       ],

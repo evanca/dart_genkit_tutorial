@@ -6,7 +6,7 @@ import 'form_header.dart';
 import 'generate_button.dart';
 import 'input_field.dart';
 
-class GeneratorForm extends StatelessWidget {
+class GeneratorForm extends StatefulWidget {
   const GeneratorForm({
     super.key,
     required this.isLoading,
@@ -14,7 +14,32 @@ class GeneratorForm extends StatelessWidget {
   });
 
   final bool isLoading;
-  final VoidCallback? onGenerate;
+  final void Function(String description)? onGenerate;
+
+  @override
+  State<GeneratorForm> createState() => _GeneratorFormState();
+}
+
+class _GeneratorFormState extends State<GeneratorForm> {
+  final _hobbyController = TextEditingController();
+  final _artistController = TextEditingController();
+  String? _emoji;
+
+  @override
+  void dispose() {
+    _hobbyController.dispose();
+    _artistController.dispose();
+    super.dispose();
+  }
+
+  void _onGenerate() {
+    final parts = <String>[];
+    if (_emoji != null) parts.add('Emoji: $_emoji');
+    if (_hobbyController.text.trim().isNotEmpty) parts.add('Hobby: ${_hobbyController.text.trim()}');
+    if (_artistController.text.trim().isNotEmpty) parts.add('Favorite music artist: ${_artistController.text.trim()}');
+    final description = parts.isEmpty ? 'No description provided' : parts.join(', ');
+    widget.onGenerate?.call(description);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,21 +72,26 @@ class GeneratorForm extends StatelessWidget {
                 children: [
                   const FormHeader(),
                   const SizedBox(height: 40),
-                  const EmojiField(),
+                  EmojiField(onChanged: (emoji) => _emoji = emoji),
                   const SizedBox(height: 24),
-                  const InputField(
+                  InputField(
                     label: 'Your favorite hobby?',
                     icon: Icons.star_border,
                     hint: 'e.g. Baking cupcakes, Hiking',
+                    controller: _hobbyController,
                   ),
                   const SizedBox(height: 24),
-                  const InputField(
+                  InputField(
                     label: 'Favorite music artist',
                     icon: Icons.music_note,
                     hint: 'e.g. Taylor Swift, BTS',
+                    controller: _artistController,
                   ),
                   const SizedBox(height: 32),
-                  GenerateButton(isLoading: isLoading, onPressed: onGenerate),
+                  GenerateButton(
+                    isLoading: widget.isLoading,
+                    onPressed: widget.isLoading ? null : _onGenerate,
+                  ),
                 ],
               ),
             ),

@@ -63,9 +63,7 @@ class _HomePageState extends State<HomePage> {
                           isLoading: _controller.isLoading,
                           onGenerate: _controller.isLoading
                               ? null
-                              : () => _controller.generateAvatar(
-                                  'Flutter enthusiast',
-                                ),
+                              : _controller.generateAvatar,
                         ),
                     ],
                   ),

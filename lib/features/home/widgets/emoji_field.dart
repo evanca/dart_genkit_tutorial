@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../shared/theme/app_colors.dart';
 
 class EmojiField extends StatefulWidget {
-  const EmojiField({super.key});
+  const EmojiField({super.key, this.onChanged});
+
+  final ValueChanged<String?>? onChanged;
 
   @override
   State<EmojiField> createState() => _EmojiFieldState();
@@ -24,6 +26,7 @@ class _EmojiFieldState extends State<EmojiField> {
           child: _EmojiPickerSheet(
             onEmojiSelected: (emoji) {
               setState(() => _selectedEmoji = emoji);
+              widget.onChanged?.call(emoji);
               Navigator.pop(context);
             },
           ),

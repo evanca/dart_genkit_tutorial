@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:genkit/genkit.dart';
 import 'package:genkit_google_genai/genkit_google_genai.dart';
 import 'package:genkit_shelf/genkit_shelf.dart';
@@ -52,9 +53,12 @@ void main() async {
       .addMiddleware(corsHeaders())
       .addHandler(router.call);
 
-  // Start the HTTP server — binds to localhost:3400 and listens for incoming
-  // requests:
-  await io.serve(handler, 'localhost', 3400);
+  // Binds to 0.0.0.0:$PORT for Cloud Run, falls back to localhost:3400 locally.
+  final port = int.tryParse(Platform.environment['PORT'] ?? '') ?? 3400;
+  final host = Platform.environment.containsKey('PORT')
+      ? InternetAddress.anyIPv4
+      : 'localhost';
+  await io.serve(handler, host, port);
 
   print('Backend running with Dart Genkit! Whoop whoop!');
 }

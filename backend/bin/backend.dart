@@ -56,8 +56,5 @@ void main() async {
   // requests:
   await io.serve(handler, 'localhost', 3400);
 
-  // Run with: genkit start -- dart run backend/main.dart
-  // Stop with: Ctrl+C
-  // Clean cache with: rm -rf .dart_tool/hooks_runner && dart pub get
   print('Backend running with Dart Genkit! Whoop whoop!');
 }

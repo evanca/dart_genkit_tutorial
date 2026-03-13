@@ -7,7 +7,14 @@ import 'generate_button.dart';
 import 'input_field.dart';
 
 class GeneratorForm extends StatelessWidget {
-  const GeneratorForm({super.key});
+  const GeneratorForm({
+    super.key,
+    required this.isLoading,
+    required this.onGenerate,
+  });
+
+  final bool isLoading;
+  final VoidCallback? onGenerate;
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +61,7 @@ class GeneratorForm extends StatelessWidget {
                     hint: 'e.g. Taylor Swift, BTS',
                   ),
                   const SizedBox(height: 32),
-                  const GenerateButton(
-                    isLoading: false,
-                    onPressed: null,
-                  ),
+                  GenerateButton(isLoading: isLoading, onPressed: onGenerate),
                 ],
               ),
             ),

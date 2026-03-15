@@ -3,7 +3,7 @@ import 'package:schemantic/schemantic.dart';
 
 class AvatarService {
   final _action = defineRemoteAction(
-    url: 'http://localhost:3400/avatarGenerator',
+    url: '<your-backend-url>/avatarGenerator',
     inputSchema: SchemanticType.string(),
     outputSchema: Media.$schema,
   );
